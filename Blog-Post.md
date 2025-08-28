@@ -42,12 +42,18 @@ Many questions we received centered on **“Where should I start?”**—both as
 
 Are companies moving to Git? **Yes!** Several pharma organizations are already adopting Git workflows for programming, though strategies differ.
 
-* **Roche:** TBD
-* **GSK:** TBD
-* **Novo:** TBD
-* **Merck:** TBD
-* **J\&J:** TBD
-* **Denali:** TBD
+
+
+* **GSK:** GSK employs a DEV–Feature–Main branching strategy with tagging, integrated with JIRA for project management. To address the proliferation of long-lived branches, they adopted an agile framework with short-lived feature branches, encouraging completion within a three-week sprint. Over time, users became more comfortable with Git, and many initial pain points diminished through repeated experience across study teams. While they experimented with managing project work directly in GitHub, they ultimately found JIRA’s integration more effective and chose it as their primary project management tool.
+
+* **Roche:** Roche uses Git as the version control system for clinical trial reporting and is evaluating three branching strategies. (1) Trunk-based development, where developers commit directly to a single main branch with frequent, small changes to minimize merge conflicts; (2) Feature branching with a single main branch, where main serves as the stable source of truth for code and metadata while short-lived feature branches are reviewed, stabilized, and merged back; and (3) our current practice, a more conservative devel–feature–main structure that restricts direct merges into main. Feedback from users suggests simplifying the current setup, with a slight preference toward the feature branch strategy.
+
+* **Novo Nordisk:** Novo Nordisk uses Git-based workflows integrated with cloud infrastructure to manage clinical trial reporting programs. Individual users (e.g., User A, User B) develop locally and commit their work to personal repositories, which are synchronized with a remote repository hosted on Azure. Updates to the remote repository trigger an agent, which automatically syncs changes into the trial program folder within the SCE (Statistical Computing Environment). OneDrive provides an additional layer for local file storage, while Git push/pull ensures controlled versioning and collaboration. This setup balances local flexibility with centralized automation, ensuring reproducibility, auditability, and smooth integration into the production SCE.
+
+* **Merck:** Merck tested out several approaches with more hierarchical branching with something like devel vs just branching off main with short-lived feature branches (i.e. github flow). They settled on the latter as it led to easier maintenance and less merge conflicts. Their advice was “don’t make main branch feel sacred, as if people are scared to merge to main then you will end up with many long-living feature branches and inevitable conflicts” - for them main branch does not equate to “QC’ed code” - QC is separate.
+
+
+* **Denali:** As a small company, Denali follows a simple, streamlined Git strategy with a single main branch per study and dedicated subfolders within each repository for reporting events. In RStudio, each reporting event has its own project, and development work is organized into feature branches that can be as granular as updating a single program or broader when changes are related. Second-line QC programs are added directly into the relevant feature branches, which are then submitted as pull requests (PRs). After peer review by another team member, the feature branch is merged into main and deleted to reduce clutter. To balance workload and avoid bottlenecks, PR review responsibilities are shared across the team.
 
 
 ---
